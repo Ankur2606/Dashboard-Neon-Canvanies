@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Canvanies - Ship Professional Art at Machine Speed</title>
+    <meta name="description" content="Web3-native creative platform combining AI image generation with BlockDAG blockchain infrastructure. Pay with BDAG tokens, scale from prototype to unlimited generation.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #1a1a2e;
+            --bg-accent: rgba(26, 26, 46, 0.8);
+            --gold-primary: #FFD700;
+            --gold-secondary: #B8860B;
+            --gold-gradient: linear-gradient(135deg, #FFD700 0%, #B8860B 100%);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.5);
+            --border: rgba(255, 215, 0, 0.2);
+            --card-bg: rgba(26, 26, 46, 0.6);
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            background: rgba(10, 10, 15, 0.8);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-primary);
+        }
+
+        .beta-btn {
+            background: var(--gold-gradient);
+            color: var(--bg-primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .beta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--gold-gradient);
+            color: var(--bg-primary);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            margin-bottom: 3rem;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.4);
+        }
+
+        .tech-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .tech-badge {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+
+        /* Problem Statement */
+        .problem {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .problem-item {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+        }
+
+        .problem-item h3 {
+            color: var(--gold-primary);
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Architecture Section */
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .architecture-column h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--gold-primary);
+        }
+
+        .architecture-item {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .architecture-item h4 {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .architecture-item p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Feature Matrix */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            text-align: center;
+            backdrop-filter: blur(20px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(255, 215, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gold-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Workflow Section */
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .workflow-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--gold-gradient);
+            color: var(--bg-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .workflow-step h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .workflow-step p {
+            color: var(--text-secondary);
+        }
+
+        /* Pricing Table */
+        .pricing-table {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            overflow: hidden;
+        }
+
+        .pricing-header {
+            background: var(--gold-gradient);
+            color: var(--bg-primary);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .pricing-header h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-content {
+            padding: 2rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .pricing-plan {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .plan-name {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--gold-primary);
+        }
+
+        .plan-price {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .plan-features li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            overflow-x: auto;
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-table th {
+            background: var(--bg-secondary);
+            font-weight: 600;
+        }
+
+        .comparison-table td:first-child {
+            font-weight: 600;
+            color: var(--gold-primary);
+        }
+
+        .check {
+            color: #10B981;
+            font-weight: 700;
+        }
+
+        .cross {
+            color: #EF4444;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            padding: 4rem 0 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--gold-primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold-primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .architecture-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workflow-steps {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tech-badges {
+                justify-content: center;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">Neon Canvanies</div>
+            <ul class="nav-links">
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#docs">Docs</a></li>
+            </ul>
+            <a href="https://neon-canvanies.netlify.app" class="beta-btn">Join Beta Waitlist</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1>Ship Professional Art at <span>Machine Speed</span>—No Designer Required</h1>
+                <p class="hero-subtitle">Deploy autonomous AI agents to transform sketches into production-ready artwork. Pay with BDAG tokens. Scale from prototype to unlimited generation in seconds.</p>
+                <a href="https://neon-canvanies.netlify.app" class="hero-cta">Join Beta Waitlist →</a>
+                <div class="tech-badges">
+                    <span class="tech-badge">Built on BlockDAG</span>
+                    <span class="tech-badge">Powered by Akash Network</span>
+                    <span class="tech-badge">Firebase Auth</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Statement -->
+    <section class="problem">
+        <div class="container">
+            <h2 class="section-title fade-in">Current Creative Workflow Limitations</h2>
+            <div class="problem-grid fade-in">
+                <div class="problem-item">
+                    <h3>Technical Expertise Barrier</h3>
+                    <p>Traditional design tools require extensive technical expertise (Adobe Creative Suite learning curve: 6+ months)</p>
+                </div>
+                <div class="problem-item">
+                    <h3>Payment Infrastructure Gap</h3>
+                    <p>AI art generators lack blockchain payment infrastructure and ownership verification</p>
+                </div>
+                <div class="problem-item">
+                    <h3>Quality Disputes</h3>
+                    <p>Freelance platforms suffer from 23% dispute rates due to subjective quality assessment</p>
+                </div>
+                <div class="problem-item">
+                    <h3>Interoperability Issues</h3>
+                    <p>No interoperable creative credentials across Web3 platforms</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Architecture -->
+    <section id="architecture">
+        <div class="container">
+            <h2 class="section-title fade-in">Technical Architecture</h2>
+            <div class="architecture-grid fade-in">
+                <div class="architecture-column">
+                    <h3>Core Features</h3>
+                    <div class="architecture-item">
+                        <h4>Canvas API Integration</h4>
+                        <p>HTML5 Canvas with real-time brush rendering at 60fps</p>
+                    </div>
+                    <div class="architecture-item">
+                        <h4>AI Pipeline</h4>
+                        <p>Multi-model inference with style transfer algorithms</p>
+                    </div>
+                    <div class="architecture-item">
+                        <h4>Web3 Infrastructure</h4>
+                        <p>Non-custodial wallet integration via Thirdweb SDK</p>
+                    </div>
+                    <div class="architecture-item">
+                        <h4>Authentication</h4>
+                        <p>Firebase Auth with Google OAuth 2.0 implementation</p>
+                    </div>
+                </div>
+                <div class="architecture-column">
+                    <h3>Blockchain Integration</h3>
+                    <div class="architecture-item">
+                        <h4>BlockDAG Network</h4>
+                        <p>Layer-1 blockchain with 10,000+ TPS throughput</p>
+                    </div>
+                    <div class="architecture-item">
+                        <h4>Smart Contracts</h4>
+                        <p>Solidity-based payment escrow and milestone releases</p>
+                    </div>
+                    <div class="architecture-item">
+                        <h4>BDAG Token Utility</h4>
+                        <p>Platform credits, gig payments, governance voting</p>
+                    </div>
+                    <div class="architecture-item">
+                        <h4>ZK-Proof System</h4>
+                        <p>Zero-knowledge verification for work authenticity</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Matrix -->
+    <section id="features">
+        <div class="container">
+            <h2 class="section-title fade-in">Feature Matrix</h2>
+            <div class="features-grid fade-in">
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>Autonomous AI Agents</h3>
+                    <p>Multi-agent system processes sketch data through convolutional neural networks, generating 1024×1024 images in &lt;3 seconds</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⛓️</div>
+                    <h3>BlockDAG Payment Rails</h3>
+                    <p>Smart contract automation enables instant BDAG settlements with 0.001% transaction fees, 100x lower than Ethereum</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Zero-Knowledge Verification</h3>
+                    <p>zk-SNARK proofs verify creative work authenticity without revealing proprietary techniques or client data <em>(Beta Q2 2025)</em></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Workflow -->
+    <section>
+        <div class="container">
+            <h2 class="section-title fade-in">Technical Workflow</h2>
+            <div class="workflow-steps fade-in">
+                <div class="workflow-step">
+                    <div class="step-number">1</div>
+                    <h3>Sketch Input</h3>
+                    <p>Canvas API captures vector paths and raster data</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">2</div>
+                    <h3>AI Processing</h3>
+                    <p>Multi-model pipeline: sketch2img + style transfer + upscaling</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">3</div>
+                    <h3>Blockchain Settlement</h3>
+                    <p>Smart contract executes BDAG payment with 2-second finality</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">4</div>
+                    <h3>Asset Export</h3>
+                    <p>WebP/PNG output with embedded metadata and ownership proofs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <div class="container">
+            <h2 class="section-title fade-in">Credit System & BDAG Token Economy</h2>
+            <div class="pricing-table fade-in">
+                <div class="pricing-header">
+                    <h3>Native Token Payment Infrastructure</h3>
+                    <p>Instant credit purchase with BDAG tokens via smart contracts. Real-time balance updates through WebSocket integration.</p>
+                </div>
+                <div class="pricing-content">
+                    <div class="pricing-grid">
+                        <div class="pricing-plan">
+                            <div class="plan-name">Starter</div>
+                            <div class="plan-price">49 BDAG</div>
+                            <p>$5 USD Value</p>
+                            <ul class="plan-features">
+                                <li>10 Generations</li>
+                                <li>10 Refinements</li>
+                                <li>Basic API rate limits</li>
+                            </ul>
+                        </div>
+                        <div class="pricing-plan">
+                            <div class="plan-name">Plus</div>
+                            <div class="plan-price">99 BDAG</div>
+                            <p>$10 USD Value</p>
+                            <ul class="plan-features">
+                                <li>25 Generations</li>
+                                <li>25 Refinements</li>
+                                <li>Priority queue access</li>
+                            </ul>
+                        </div>
+                        <div class="pricing-plan">
+                            <div class="plan-name">Pro</div>
+                            <div class="plan-price">199 BDAG</div>
+                            <p>$20 USD Value</p>
+                            <ul class="plan-features">
+                                <li>55 Generations</li>
+                                <li>55 Refinements</li>
+                                <li>Advanced model access</li>
+                            </ul>
+                        </div>
+                        <div class="pricing-plan">
+                            <div class="plan-name">Unlimited</div>
+                            <div class="plan-price">Custom BDAG</div>
+                            <p>Variable Pricing</p>
+                            <ul class="plan-features">
+                                <li>Unlimited Generations</li>
+                                <li>Unlimited Refinements</li>
+                                <li>Dedicated inference nodes</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Competitive Analysis -->
+    <section>
+        <div class="container">
+            <h2 class="section-title fade-in">Competitive Technical Analysis</h2>
+            <div class="comparison-table fade-in">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Traditional Tools</th>
+                            <th>Midjourney/DALL-E</th>
+                            <th>Neon Canvanies</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Blockchain Payments</td>
+                            <td><span class="cross">❌</span></td>
+                            <td><span class="cross">❌</span></td>
+                            <td><span class="check">✅ Native BDAG</span></td>
+                        </tr>
+                        <tr>
+                            <td>Canvas Integration</td>
+                            <td><span class="check">✅ Limited</span></td>
+                            <td><span class="cross">❌</span></td>
+                            <td><span class="check">✅ Full HTML5 Canvas</span></td>
+                        </tr>
+                        <tr>
+                            <td>ZK Verification</td>
+                            <td><span class="cross">❌</span></td>
+                            <td><span class="cross">❌</span></td>
+                            <td><span class="check">✅ zk-SNARK proofs</span></td>
+                        </tr>
+                        <tr>
+                            <td>Unlimited Generation</td>
+                            <td><span class="cross">❌</span></td>
+                            <td><span class="cross">❌</span></td>
+                            <td><span class="check">✅ BDAG Token Staking</span></td>
+                        </tr>
+                        <tr>
+                            <td>API Integration</td>
+                            <td><span class="cross">❌</span></td>
+                            <td><span class="check">✅ Limited</span></td>
+                            <td><span class="check">✅ Full REST/GraphQL</span></td>
+                        </tr>
+                        <tr>
+                            <td>Mobile Optimization</td>
+                            <td><span class="cross">❌</span></td>
+                            <td><span class="cross">❌</span></td>
+                            <td><span class="check">✅ PWA Support</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content fade-in">
+                <h2>Join 847 Designers Building the Future of AI-Assisted Creativity</h2>
+                <p>Access advanced design tools, AI collaboration features, BDAG testnet integration, and priority creative assistance. Early adopters receive 100 BDAG credits and unlimited design exploration.</p>
+                <a href="https://neon-canvanies.netlify.app" class="hero-cta">Request Beta Access →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Technical Lead</h3>
+                    <p>Bhavya Pratap Singh Tomar</p>
+                    <p><a href="mailto:bhavyapratapsinghtomar@gmail.com">bhavyapratapsinghtomar@gmail.com</a></p>
+                </div>
+                <div class="footer-section">
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <p><a href="#docs">Documentation</a></p>
+                    <p><a href="#api">API Reference</a></p>
+                    <p><a href="#discord">Discord Community</a></p>
+                    <p><a href="#whitepaper">Technical Whitepaper</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Platform</h3>
+                    <p><a href="#architecture">Architecture</a></p>
+                    <p><a href="#features">Features</a></p>
+                    <p><a href="#pricing">Token Economics</a></p>
+                    <p><a href="https://github.com">GitHub</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Team Leviathan. Building the infrastructure for decentralized creativity.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header background opacity on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            const scrollY = window.scrollY;
+            const opacity = Math.min(scrollY / 100, 0.95);
+            header.style.backgroundColor = `rgba(10, 10, 15, ${opacity})`;
+        });
+
+        // Particle animation in hero background
+        function createParticles() {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            const hero = document.querySelector('.hero');
+            
+            canvas.style.position = 'absolute';
+            canvas.style.top = '0';
+            canvas.style.left = '0';
+            canvas.style.width = '100%';
+            canvas.style.height = '100%';
+            canvas.style.pointerEvents = 'none';
+            canvas.style.opacity = '0.3';
+            
+            hero.appendChild(canvas);
+            
+            function resizeCanvas() {
+                canvas.width = hero.offsetWidth;
+                canvas.height = hero.offsetHeight;
+            }
+            
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            
+            const particles = [];
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    vy: (Math.random() - 0.5) * 0.5,
+                    size: Math.random() * 2 + 1
+                });
+            }
+            
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = 'rgba(255, 215, 0, 0.5)';
+                
+                particles.forEach(particle => {
+                    particle.x += particle.vx;
+                    particle.y += particle.vy;
+                    
+                    if (particle.x < 0 || particle.x > canvas.width) particle.vx *= -1;
+                    if (particle.y < 0 || particle.y > canvas.height) particle.vy *= -1;
+                    
+                    ctx.beginPath();
+                    ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+                
+                requestAnimationFrame(animate);
+            }
+            
+            animate();
+        }
+        
+        // Initialize particles when page loads
+        window.addEventListener('load', createParticles);
+    </script>
